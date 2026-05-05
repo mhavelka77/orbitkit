@@ -140,7 +140,7 @@ function resolveCollisions(bodies) {
         big.mass = M;
         big.radius = Math.cbrt(big.radius ** 3 + small.radius ** 3);
         small.alive = false;
-        showTip(`💥 ${small.name} crashed into ${big.name}!`, 3500);
+        showTip(`💥 Náraz: ${small.name} → ${big.name}!`, 3500);
         merged = true;
         if (world.selectedId === small.id) world.selectedId = big.id;
         if (world.followId   === small.id) world.followId   = big.id;
@@ -215,9 +215,9 @@ function orbitalElements(body, primary) {
     }
   }
   const argPeri = Math.atan2(ey, ex);
-  const orbitType = energy < -1e-6 ? 'elliptic'
-                  : energy > 1e-6  ? 'hyperbolic'
-                  : 'parabolic';
+  const orbitType = energy < -1e-6 ? 'eliptická'
+                  : energy > 1e-6  ? 'hyperbolická'
+                  : 'parabolická';
   return { mu, r, v: Math.sqrt(v2), energy, h, a, e, period, apo, peri, argPeri, orbitType };
 }
 
@@ -380,18 +380,18 @@ function circularOrbit(primary, distance, theta, dir = 1, opts = {}) {
 
 const SCENARIOS = {
   inner_solar: {
-    label: 'Inner Solar System',
+    label: 'Vnitřní sluneční soustava',
     epochMs: J2000_MS,
     initialScale: () => fitScale(3.2 * AU),
     build() {
-      const sun = new Body({ name: 'Sun', type: 'sun', mass: SOLAR_MASS, radius: 6.96e8,
+      const sun = new Body({ name: 'Slunce', type: 'sun', mass: SOLAR_MASS, radius: 6.96e8,
         color: '#FFD93D', glowColor: '#FFB347', luminous: true,
         x: 0, y: 0, vx: 0, vy: 0 });
       const planets = [
-        { name: 'Mercury', mass: 3.301e23, radius: 2.44e6, color: '#A6896D', a: 0.387 * AU, theta: 0.4 },
-        { name: 'Venus',   mass: 4.867e24, radius: 6.05e6, color: '#E8C97A', atmosphere: true, atmosphereColor: '#f9cf68', a: 0.723 * AU, theta: 1.2 },
-        { name: 'Earth',   mass: EARTH_MASS, radius: 6.371e6, color: '#4FC3F7', atmosphere: true, atmosphereColor: '#76d1ff', a: 1.000 * AU, theta: 0.0 },
-        { name: 'Mars',    mass: 6.39e23, radius: 3.39e6, color: '#E07B53', atmosphere: true, atmosphereColor: '#f1956a', a: 1.524 * AU, theta: 2.6 },
+        { name: 'Merkur', mass: 3.301e23, radius: 2.44e6, color: '#A6896D', a: 0.387 * AU, theta: 0.4 },
+        { name: 'Venuše', mass: 4.867e24, radius: 6.05e6, color: '#E8C97A', atmosphere: true, atmosphereColor: '#f9cf68', a: 0.723 * AU, theta: 1.2 },
+        { name: 'Země',   mass: EARTH_MASS, radius: 6.371e6, color: '#4FC3F7', atmosphere: true, atmosphereColor: '#76d1ff', a: 1.000 * AU, theta: 0.0 },
+        { name: 'Mars',   mass: 6.39e23, radius: 3.39e6, color: '#E07B53', atmosphere: true, atmosphereColor: '#f1956a', a: 1.524 * AU, theta: 2.6 },
       ].map(p => new Body(Object.assign({ type: 'planet' }, p,
                                          circularOrbit(sun, p.a, p.theta, 1))));
       return [sun, ...planets];
@@ -399,21 +399,21 @@ const SCENARIOS = {
   },
 
   full_solar: {
-    label: 'Full Solar System',
+    label: 'Celá sluneční soustava',
     epochMs: J2000_MS,
     initialScale: () => fitScale(65 * AU),
     build() {
-      const sun = new Body({ name: 'Sun', type: 'sun', mass: SOLAR_MASS, radius: 6.96e8,
+      const sun = new Body({ name: 'Slunce', type: 'sun', mass: SOLAR_MASS, radius: 6.96e8,
         color: '#FFD93D', glowColor: '#FFB347', luminous: true });
       const data = [
-        { name: 'Mercury', mass: 3.301e23,  radius: 2.44e6, color: '#A6896D', a: 0.387,  theta: 0.4 },
-        { name: 'Venus',   mass: 4.867e24,  radius: 6.05e6, color: '#E8C97A', a: 0.723,  theta: 1.2, atmosphere: true, atmosphereColor: '#f9cf68' },
-        { name: 'Earth',   mass: EARTH_MASS,radius: 6.371e6, color: '#4FC3F7', a: 1.000,  theta: 0.0, atmosphere: true, atmosphereColor: '#76d1ff' },
+        { name: 'Merkur',  mass: 3.301e23,  radius: 2.44e6, color: '#A6896D', a: 0.387,  theta: 0.4 },
+        { name: 'Venuše',  mass: 4.867e24,  radius: 6.05e6, color: '#E8C97A', a: 0.723,  theta: 1.2, atmosphere: true, atmosphereColor: '#f9cf68' },
+        { name: 'Země',    mass: EARTH_MASS,radius: 6.371e6, color: '#4FC3F7', a: 1.000,  theta: 0.0, atmosphere: true, atmosphereColor: '#76d1ff' },
         { name: 'Mars',    mass: 6.39e23,   radius: 3.39e6, color: '#E07B53', a: 1.524,  theta: 2.6, atmosphere: true, atmosphereColor: '#f1956a' },
         { name: 'Jupiter', mass: JUPITER_MASS, radius: 6.99e7, color: '#D9A06B', a: 5.203, theta: 1.6, atmosphere: true, atmosphereColor: '#e3b074' },
         { name: 'Saturn',  mass: 5.683e26,  radius: 5.82e7, color: '#E0C57A', a: 9.537,  theta: 4.2, atmosphere: true, atmosphereColor: '#e6cd83' },
-        { name: 'Uranus',  mass: 8.681e25,  radius: 2.54e7, color: '#9FE7E1', a: 19.191, theta: 5.1, atmosphere: true, atmosphereColor: '#a9eee9' },
-        { name: 'Neptune', mass: 1.024e26,  radius: 2.46e7, color: '#5176C9', a: 30.07,  theta: 0.9, atmosphere: true, atmosphereColor: '#6a8be0' },
+        { name: 'Uran',    mass: 8.681e25,  radius: 2.54e7, color: '#9FE7E1', a: 19.191, theta: 5.1, atmosphere: true, atmosphereColor: '#a9eee9' },
+        { name: 'Neptun',  mass: 1.024e26,  radius: 2.46e7, color: '#5176C9', a: 30.07,  theta: 0.9, atmosphere: true, atmosphereColor: '#6a8be0' },
       ];
       const bodies = [sun];
       for (const d of data) {
@@ -425,22 +425,22 @@ const SCENARIOS = {
   },
 
   earth_moon: {
-    label: 'Earth–Moon Free Return',
+    label: 'Země–Měsíc – volný návrat',
     epochMs: J2000_MS,
     initialScale: () => fitScale(1.0e9),
     build() {
-      const earth = new Body({ name: 'Earth', type: 'planet', mass: EARTH_MASS, radius: 6.371e6,
+      const earth = new Body({ name: 'Země', type: 'planet', mass: EARTH_MASS, radius: 6.371e6,
         color: '#4FC3F7', glowColor: '#4FC3F7', atmosphere: true, atmosphereColor: '#76d1ff',
         x: 0, y: 0, vx: 0, vy: 0 });
       const moon = new Body(Object.assign(
-        { name: 'Moon', type: 'moon', mass: MOON_MASS, radius: 1.737e6,
+        { name: 'Měsíc', type: 'moon', mass: MOON_MASS, radius: 1.737e6,
           color: '#bcbcbc', glowColor: '#aaaaaa' },
         circularOrbit(earth, 3.844e8, 0, 1)
       ));
       // Trans-lunar injection: launch from a low parking orbit on the Moon-facing side,
       // velocity perpendicular and prograde, magnitude tuned so apogee ≈ Moon's orbit.
       const apollo = new Body(Object.assign(
-        { name: 'Apollo CSM', type: 'spacecraft', mass: 28800, radius: 60000,
+        { name: 'Apollo', type: 'spacecraft', mass: 28800, radius: 60000,
           color: '#FF8C42', glowColor: '#FF8C42' },
         (() => {
           const r0 = 6.6e6;                        // ~230 km altitude parking orbit
@@ -459,14 +459,14 @@ const SCENARIOS = {
   },
 
   slingshot: {
-    label: 'Jupiter Slingshot',
+    label: 'Gravitační prak u Jupitera',
     epochMs: J2000_MS,
     initialScale: () => fitScale(13 * AU),
     build() {
-      const sun = new Body({ name: 'Sun', type: 'sun', mass: SOLAR_MASS, radius: 6.96e8,
+      const sun = new Body({ name: 'Slunce', type: 'sun', mass: SOLAR_MASS, radius: 6.96e8,
         color: '#FFD93D', glowColor: '#FFB347', luminous: true });
       const earth = new Body(Object.assign(
-        { name: 'Earth', type: 'planet', mass: EARTH_MASS, radius: 6.371e6, color: '#4FC3F7' },
+        { name: 'Země', type: 'planet', mass: EARTH_MASS, radius: 6.371e6, color: '#4FC3F7' },
         circularOrbit(sun, 1.0 * AU, 0, 1)
       ));
       const jupiter = new Body(Object.assign(
@@ -474,10 +474,8 @@ const SCENARIOS = {
           color: '#D9A06B', atmosphere: true, atmosphereColor: '#e3b074' },
         circularOrbit(sun, 5.2 * AU, 0, 1)
       ));
-      // Probe inbound from below the ecliptic, on a prograde near-Jupiter intercept.
-      // Numerically pre-tuned so a comfortable time-warp lets you watch the slingshot.
       const probe = new Body({
-        name: 'Slingshot Probe', type: 'spacecraft',
+        name: 'Sonda', type: 'spacecraft',
         mass: 1500, radius: 80000,
         color: '#FF8C42', glowColor: '#FF8C42',
         x: -2.5 * AU, y: 6.5 * AU,
@@ -488,22 +486,21 @@ const SCENARIOS = {
   },
 
   binary: {
-    label: 'Binary Stars',
+    label: 'Dvojhvězda',
     epochMs: J2000_MS,
     initialScale: () => fitScale(6 * AU),
     build() {
       const M = 0.9 * SOLAR_MASS;
       const sep = 2 * AU;
       const v = Math.sqrt(G * M / (2 * sep));
-      const a = new Body({ name: 'Alpha', type: 'sun', mass: M, radius: 6.96e8,
+      const a = new Body({ name: 'Alfa', type: 'sun', mass: M, radius: 6.96e8,
         color: '#FFD93D', glowColor: '#FFB347', luminous: true,
         x: -sep, y: 0, vx: 0, vy:  v });
       const b = new Body({ name: 'Beta',  type: 'sun', mass: M, radius: 6.96e8,
         color: '#FF8E72', glowColor: '#FF6F4E', luminous: true,
         x:  sep, y: 0, vx: 0, vy: -v });
-      // A hopeful planet on a wide circumbinary orbit.
       const p = new Body(Object.assign(
-        { name: 'Tatooine-Like', type: 'planet', mass: EARTH_MASS, radius: 7e6,
+        { name: 'Tatooine', type: 'planet', mass: EARTH_MASS, radius: 7e6,
           color: '#7BBE7E', atmosphere: true, atmosphereColor: '#9ce0a0' },
         circularOrbit({ x: 0, y: 0, vx: 0, vy: 0, mass: 2 * M }, 5 * AU, 0, 1)
       ));
@@ -512,7 +509,7 @@ const SCENARIOS = {
   },
 
   three_body: {
-    label: 'Three-Body Choreography (Figure-8)',
+    label: 'Choreografie tří těles (Osmička)',
     epochMs: J2000_MS,
     initialScale: () => fitScale(3.5e11),
     build() {
@@ -539,15 +536,15 @@ const SCENARIOS = {
         vx: v[0]*Vscale, vy: v[1]*Vscale
       });
       return [
-        mk('Star A', '#FFD93D', r1, v1),
-        mk('Star B', '#FF8E72', r2, v2),
-        mk('Star C', '#7DDFFF', r3, v3),
+        mk('Hvězda A', '#FFD93D', r1, v1),
+        mk('Hvězda B', '#FF8E72', r2, v2),
+        mk('Hvězda C', '#7DDFFF', r3, v3),
       ];
     }
   },
 
   empty: {
-    label: 'Empty Sandbox',
+    label: 'Prázdné pískoviště',
     epochMs: J2000_MS,
     initialScale: () => fitScale(2 * AU),
     build() { return []; }
@@ -711,14 +708,14 @@ function drawDistanceGrid(ctx, W, H) {
   ctx.fillStyle = 'rgba(120, 200, 255, 0.45)';
   ctx.font = '11px JetBrains Mono, monospace';
   ctx.textAlign = 'left';
-  ctx.fillText(`grid: ${formatDistance(step)}`, 12, H - 44);
+  ctx.fillText(`mřížka: ${formatDistance(step)}`, 12, H - 44);
   ctx.restore();
 }
 
 function drawOrbitPath(ctx, body, primary, W, H) {
   if (!primary) return;
   const elem = orbitalElements(body, primary);
-  if (elem.orbitType !== 'elliptic') return;       // only ellipses for now
+  if (elem.orbitType !== 'eliptická') return;       // only ellipses for now
   if (!isFinite(elem.a) || elem.a <= 0) return;
 
   ctx.save();
@@ -955,7 +952,7 @@ function frame(now) {
       if (!Number.isFinite(b.x) || !Number.isFinite(b.y) ||
           !Number.isFinite(b.vx) || !Number.isFinite(b.vy)) {
         b.alive = false;
-        showTip(`⚠ Lost ${b.name} to a numerical singularity (try lower time warp).`, 4000);
+        showTip(`⚠ Ztratili jsme těleso ${b.name} kvůli numerické singularitě (zkus menší zrychlení času).`, 4000);
       }
     }
     if (world.bodies.some(b => !b.alive)) {
@@ -1189,11 +1186,11 @@ function bodyAtScreen(sx, sy, W, H) {
 // ============================================================
 const TYPE_PRESETS = {
   asteroid:  { mass: 1e15,  radius: 5e4,  color: '#A6896D', glowColor: '#A6896D', name: 'Asteroid' },
-  comet:     { mass: 1e13,  radius: 3e4,  color: '#cfe6ff', glowColor: '#A6D8FF', name: 'Comet' },
-  spacecraft:{ mass: 1e4,   radius: 8e3,  color: '#FF8C42', glowColor: '#FF8C42', name: 'Spacecraft' },
-  moon:      { mass: 5e22,  radius: 1.6e6, color: '#bcbcbc', glowColor: '#9aa', name: 'Moonlet' },
-  planet:    { mass: 5e24,  radius: 6e6,  color: '#7BBE7E', glowColor: '#7BBE7E', name: 'Planet', atmosphere: true, atmosphereColor: '#9ce0a0' },
-  star:      { mass: 0.5 * SOLAR_MASS, radius: 5e8, color: '#FFB347', glowColor: '#FFB347', name: 'Star', luminous: true },
+  comet:     { mass: 1e13,  radius: 3e4,  color: '#cfe6ff', glowColor: '#A6D8FF', name: 'Kometa' },
+  spacecraft:{ mass: 1e4,   radius: 8e3,  color: '#FF8C42', glowColor: '#FF8C42', name: 'Sonda' },
+  moon:      { mass: 5e22,  radius: 1.6e6, color: '#bcbcbc', glowColor: '#9aa', name: 'Měsíček' },
+  planet:    { mass: 5e24,  radius: 6e6,  color: '#7BBE7E', glowColor: '#7BBE7E', name: 'Planeta', atmosphere: true, atmosphereColor: '#9ce0a0' },
+  star:      { mass: 0.5 * SOLAR_MASS, radius: 5e8, color: '#FFB347', glowColor: '#FFB347', name: 'Hvězda', luminous: true },
 };
 const TYPE_MASS_RANGE = {
   asteroid:  [1e10, 1e20],
@@ -1224,7 +1221,7 @@ function setActiveType(type) {
     canvas.classList.remove('grabbing', 'pointer');
     const hint = document.getElementById('placement-hint');
     hint.classList.remove('hidden');
-    hint.textContent = `Drag in space to launch ${TYPE_PRESETS[type].name}.`;
+    hint.textContent = `Klikni a táhni v prostoru pro vypuštění (${TYPE_PRESETS[type].name}).`;
     updateMassReadout();
   } else {
     place.mode = 'idle';
@@ -1330,12 +1327,12 @@ function drawPlacementPreview(ctx, W, H) {
     const c = place.prediction.closest[0];
     if (c && isFinite(c.dist)) {
       ctx.fillStyle = '#FFD93D';
-      ctx.fillText(`closest: ${c.name} @ ${formatDistance(c.dist)} (T+${formatDuration(c.t)})`, cursorX + 10, cursorY + 10);
+      ctx.fillText(`nejblíže: ${c.name} @ ${formatDistance(c.dist)} (T+${formatDuration(c.t)})`, cursorX + 10, cursorY + 10);
     }
   }
   if (place.prediction && place.prediction.crashed) {
     ctx.fillStyle = '#FF6B6B';
-    ctx.fillText(`💥 impacts ${place.prediction.crashed.name} at T+${formatDuration(place.prediction.crashed.t)}`, cursorX + 10, cursorY + 24);
+    ctx.fillText(`💥 náraz do ${place.prediction.crashed.name} v T+${formatDuration(place.prediction.crashed.t)}`, cursorX + 10, cursorY + 24);
   }
 
   ctx.shadowBlur = 0;
@@ -1353,7 +1350,7 @@ function confirmPlacement() {
   place.prediction = null;
   refreshBodyList();
   syncFollowSelect();
-  showTip(`✓ ${b.name} launched. v = ${formatSpeed(Math.hypot(b.vx, b.vy))}`);
+  showTip(`✓ ${b.name} vypuštěno. v = ${formatSpeed(Math.hypot(b.vx, b.vy))}`);
 }
 
 function cancelPlacement() {
@@ -1511,9 +1508,9 @@ function updateWarpDisplay() {
     const w = parseFloat(btn.dataset.warp);
     btn.classList.toggle('active', !world.paused && w === world.timeWarp || (world.paused && w === 0));
   });
-  $('warp-display').textContent = world.paused ? 'PAUSED' : formatWarp(world.timeWarp);
+  $('warp-display').textContent = world.paused ? 'PAUZA' : formatWarp(world.timeWarp);
   const state = $('warp-state');
-  state.textContent = world.paused ? 'PAUSED' : 'RUNNING';
+  state.textContent = world.paused ? 'PAUZA' : 'BĚŽÍ';
   state.classList.toggle('paused', world.paused);
 }
 
@@ -1543,7 +1540,7 @@ function refreshBodyList() {
   // Refresh follow select
   const sel = $('follow-select');
   const cur = sel.value;
-  sel.innerHTML = '<option value="">— None —</option>';
+  sel.innerHTML = '<option value="">— Nic —</option>';
   for (const b of world.bodies) {
     const opt = document.createElement('option');
     opt.value = b.id;
@@ -1619,12 +1616,12 @@ function updateTelemetryPanel() {
   const elem = orbitalElements(b, primary);
   $('tel-orbit').textContent = elem.orbitType;
   $('tel-ecc').textContent = elem.e.toFixed(3);
-  if (elem.orbitType === 'elliptic') {
+  if (elem.orbitType === 'eliptická') {
     $('tel-apo').textContent  = formatDistance(elem.apo  - primary.radius);
     $('tel-peri').textContent = formatDistance(elem.peri - primary.radius);
     $('tel-period').textContent = formatDuration(elem.period);
-  } else if (elem.orbitType === 'hyperbolic') {
-    $('tel-apo').textContent  = '∞ (escape)';
+  } else if (elem.orbitType === 'hyperbolická') {
+    $('tel-apo').textContent  = '∞ (úniková)';
     $('tel-peri').textContent = formatDistance(Math.max(0, elem.peri - primary.radius));
     $('tel-period').textContent = '∞';
   } else {
@@ -1649,7 +1646,7 @@ function showHoverTooltip(id, x, y) {
               <div class="tt-row">m = ${formatMass(b.mass)}</div>`;
   if (primary) {
     const r = Math.hypot(b.x - primary.x, b.y - primary.y);
-    html += `<div class="tt-row">r = ${formatDistance(r)} from ${escapeHtml(primary.name)}</div>`;
+    html += `<div class="tt-row">r = ${formatDistance(r)} od ${escapeHtml(primary.name)}</div>`;
   }
   tooltip.innerHTML = html;
   tooltip.style.left = x + 'px';
@@ -1664,7 +1661,7 @@ function showTip(msg, ms = 2500) {
   if (_tipTimer) clearTimeout(_tipTimer);
   el.textContent = msg;
   _tipTimer = setTimeout(() => {
-    el.textContent = 'Tip: Scroll to zoom · Drag empty space to pan · Click any body to see its orbit data.';
+    el.textContent = 'Tip: Kolečkem zoomuj · Tažením prázdného prostoru posouvej · Klikni na těleso a uvidíš jeho dráhu.';
     _tipTimer = null;
   }, ms);
 }
@@ -1690,8 +1687,8 @@ function formatDistance(m, signed = false) {
   const sign = m < 0 ? '-' : (signed ? '+' : '');
   const v = Math.abs(m);
   if (v >= AU * 0.05)        return `${sign}${(v / AU).toFixed(v >= AU * 10 ? 1 : 3)} AU`;
-  if (v >= 1e9)              return `${sign}${(v / 1e9).toFixed(2)} Mkm`;
-  if (v >= 1e6)              return `${sign}${(v / 1e6).toFixed(2)} kkm`;   // thousand km
+  if (v >= 1e9)              return `${sign}${(v / 1e9).toFixed(2)} mil. km`;
+  if (v >= 1e6)              return `${sign}${(v / 1e6).toFixed(2)} tis. km`;
   if (v >= 1e3)              return `${sign}${(v / 1e3).toFixed(1)} km`;
   return `${sign}${v.toFixed(0)} m`;
 }
@@ -1720,7 +1717,7 @@ function formatDuration(s) {
   if (s < 86400)      return `${(s / 3600).toFixed(2)} h`;
   if (s < 30 * DAY)   return `${(s / DAY).toFixed(2)} d`;
   if (s < YEAR)       return `${(s / DAY).toFixed(0)} d`;
-  return `${(s / YEAR).toFixed(2)} y`;
+  return `${(s / YEAR).toFixed(2)} r`;
 }
 
 function formatWarp(w) {
@@ -1747,9 +1744,9 @@ $('drag-val').textContent = `${formatSpeed(place.dragSensitivity)} / px`;
 
 // Show help on first visit only
 try {
-  if (!localStorage.getItem('orbitkit-seen')) {
+  if (!localStorage.getItem('orbitkit-seen-cs')) {
     helpModal.classList.remove('hidden');
-    localStorage.setItem('orbitkit-seen', '1');
+    localStorage.setItem('orbitkit-seen-cs', '1');
   }
 } catch (_) { /* localStorage may be blocked */ }
 

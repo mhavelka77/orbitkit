@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>OrbitKit · Mission Control</title>
+<title>OrbitKit · Řízení mise</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -18,87 +18,87 @@
   <div class="brand">
     <span class="brand-mark"></span>
     <span class="brand-text">OrbitKit</span>
-    <span class="brand-sub">Mission Control</span>
+    <span class="brand-sub">Řízení mise</span>
   </div>
 
   <div class="top-controls">
     <label class="field">
-      <span>Scenario</span>
+      <span>Scénář</span>
       <select id="scenario-select">
-        <option value="inner_solar">Inner Solar System</option>
-        <option value="full_solar">Full Solar System</option>
-        <option value="earth_moon">Earth &amp; Moon — Free Return</option>
-        <option value="slingshot">Jupiter Slingshot</option>
-        <option value="binary">Binary Stars</option>
-        <option value="three_body">Three-Body Choreography</option>
-        <option value="empty">Empty Sandbox</option>
+        <option value="inner_solar">Vnitřní sluneční soustava</option>
+        <option value="full_solar">Celá sluneční soustava</option>
+        <option value="earth_moon">Země a Měsíc — Volný návrat</option>
+        <option value="slingshot">Gravitační prak u Jupitera</option>
+        <option value="binary">Dvojhvězda</option>
+        <option value="three_body">Choreografie tří těles</option>
+        <option value="empty">Prázdné pískoviště</option>
       </select>
     </label>
-    <button id="reset-btn" class="btn ghost" title="Reload current scenario">↺ Reset</button>
-    <button id="help-btn" class="btn ghost" title="How to play">? Help</button>
+    <button id="reset-btn" class="btn ghost" title="Znovu načíst aktuální scénář">↺ Reset</button>
+    <button id="help-btn" class="btn ghost" title="Jak hrát">? Nápověda</button>
   </div>
 </header>
 
 <!-- LEFT PANEL: TIME / TELEMETRY -->
 <aside class="panel left-panel">
   <section class="panel-section">
-    <h3>Time Warp</h3>
+    <h3>Zrychlení času</h3>
     <div class="warp-readout">
       <span id="warp-display">1×</span>
-      <span class="warp-state" id="warp-state">RUNNING</span>
+      <span class="warp-state" id="warp-state">BĚŽÍ</span>
     </div>
     <div class="warp-buttons">
       <button class="btn warp-btn" data-warp="0">⏸</button>
       <button class="btn warp-btn" data-warp="1">1×</button>
       <button class="btn warp-btn" data-warp="100">100×</button>
-      <button class="btn warp-btn" data-warp="3600">1 hr/s</button>
-      <button class="btn warp-btn" data-warp="86400">1 day/s</button>
-      <button class="btn warp-btn" data-warp="604800">1 wk/s</button>
-      <button class="btn warp-btn" data-warp="2592000">1 mo/s</button>
-      <button class="btn warp-btn" data-warp="31557600">1 yr/s</button>
+      <button class="btn warp-btn" data-warp="3600">1 h/s</button>
+      <button class="btn warp-btn" data-warp="86400">1 d/s</button>
+      <button class="btn warp-btn" data-warp="604800">1 týd/s</button>
+      <button class="btn warp-btn" data-warp="2592000">1 měs/s</button>
+      <button class="btn warp-btn" data-warp="31557600">1 r/s</button>
     </div>
-    <div class="data-row"><span>Mission Time</span><span id="mission-time" class="mono">T+ 0 d</span></div>
-    <div class="data-row"><span>Sim Date</span><span id="sim-date" class="mono">—</span></div>
-    <div class="data-row"><span>Substeps</span><span id="substep-count" class="mono">1</span></div>
+    <div class="data-row"><span>Čas mise</span><span id="mission-time" class="mono">T+ 0 d</span></div>
+    <div class="data-row"><span>Datum sim.</span><span id="sim-date" class="mono">—</span></div>
+    <div class="data-row"><span>Podkroky</span><span id="substep-count" class="mono">1</span></div>
     <div class="data-row"><span>FPS</span><span id="fps-count" class="mono">60</span></div>
   </section>
 
   <section class="panel-section">
-    <h3>Camera</h3>
+    <h3>Kamera</h3>
     <label class="field">
-      <span>Follow</span>
-      <select id="follow-select"><option value="">— None —</option></select>
+      <span>Sledovat</span>
+      <select id="follow-select"><option value="">— Nic —</option></select>
     </label>
-    <div class="data-row"><span>Scale</span><span id="scale-readout" class="mono">—</span></div>
-    <div class="data-row"><span>Center</span><span id="center-readout" class="mono">—</span></div>
+    <div class="data-row"><span>Měřítko</span><span id="scale-readout" class="mono">—</span></div>
+    <div class="data-row"><span>Střed</span><span id="center-readout" class="mono">—</span></div>
     <div class="row-buttons">
       <button class="btn small" id="zoom-out-btn">−</button>
-      <button class="btn small" id="zoom-fit-btn">Fit</button>
+      <button class="btn small" id="zoom-fit-btn">Vše</button>
       <button class="btn small" id="zoom-in-btn">+</button>
     </div>
   </section>
 
   <section class="panel-section telemetry-section">
-    <h3>Telemetry</h3>
-    <div id="telemetry-empty" class="hint">Click a body to inspect.</div>
+    <h3>Telemetrie</h3>
+    <div id="telemetry-empty" class="hint">Klikni na těleso pro zobrazení detailů.</div>
     <div id="telemetry" class="telemetry hidden">
       <div class="telemetry-header">
         <span class="dot" id="tel-dot"></span>
         <span id="tel-name">—</span>
         <span class="tag" id="tel-type">—</span>
       </div>
-      <div class="data-row"><span>Mass</span><span id="tel-mass" class="mono">—</span></div>
-      <div class="data-row"><span>Speed</span><span id="tel-speed" class="mono">—</span></div>
-      <div class="data-row"><span>Altitude</span><span id="tel-alt" class="mono">—</span></div>
-      <div class="data-row"><span>Primary</span><span id="tel-primary" class="mono">—</span></div>
-      <div class="data-row"><span>Orbit type</span><span id="tel-orbit" class="mono">—</span></div>
-      <div class="data-row"><span>Apoapsis</span><span id="tel-apo" class="mono">—</span></div>
-      <div class="data-row"><span>Periapsis</span><span id="tel-peri" class="mono">—</span></div>
-      <div class="data-row"><span>Eccentricity</span><span id="tel-ecc" class="mono">—</span></div>
-      <div class="data-row"><span>Period</span><span id="tel-period" class="mono">—</span></div>
+      <div class="data-row"><span>Hmotnost</span><span id="tel-mass" class="mono">—</span></div>
+      <div class="data-row"><span>Rychlost</span><span id="tel-speed" class="mono">—</span></div>
+      <div class="data-row"><span>Výška</span><span id="tel-alt" class="mono">—</span></div>
+      <div class="data-row"><span>Centrální těleso</span><span id="tel-primary" class="mono">—</span></div>
+      <div class="data-row"><span>Typ dráhy</span><span id="tel-orbit" class="mono">—</span></div>
+      <div class="data-row"><span>Apocentrum</span><span id="tel-apo" class="mono">—</span></div>
+      <div class="data-row"><span>Pericentrum</span><span id="tel-peri" class="mono">—</span></div>
+      <div class="data-row"><span>Excentricita</span><span id="tel-ecc" class="mono">—</span></div>
+      <div class="data-row"><span>Perioda</span><span id="tel-period" class="mono">—</span></div>
       <div class="row-buttons" style="margin-top:8px">
-        <button class="btn small" id="follow-selected-btn">Follow</button>
-        <button class="btn small danger" id="delete-selected-btn">Delete</button>
+        <button class="btn small" id="follow-selected-btn">Sledovat</button>
+        <button class="btn small danger" id="delete-selected-btn">Smazat</button>
       </div>
     </div>
   </section>
@@ -107,55 +107,55 @@
 <!-- RIGHT PANEL: TOOLS -->
 <aside class="panel right-panel">
   <section class="panel-section">
-    <h3>Add Body</h3>
-    <div class="hint">Pick a type, then <b>click and drag</b> in space to launch it. Drag direction = velocity.</div>
+    <h3>Přidat těleso</h3>
+    <div class="hint">Vyber typ a pak <b>klikni a táhni</b> v prostoru. Směr tažení = směr rychlosti.</div>
     <div class="type-grid">
       <button class="type-btn" data-type="asteroid"><span class="t-ico">●</span><span>Asteroid</span></button>
-      <button class="type-btn" data-type="comet"><span class="t-ico">☄</span><span>Comet</span></button>
-      <button class="type-btn" data-type="spacecraft"><span class="t-ico">▲</span><span>Spacecraft</span></button>
-      <button class="type-btn" data-type="moon"><span class="t-ico">◐</span><span>Moonlet</span></button>
-      <button class="type-btn" data-type="planet"><span class="t-ico">◉</span><span>Planet</span></button>
-      <button class="type-btn" data-type="star"><span class="t-ico">✦</span><span>Star</span></button>
+      <button class="type-btn" data-type="comet"><span class="t-ico">☄</span><span>Kometa</span></button>
+      <button class="type-btn" data-type="spacecraft"><span class="t-ico">▲</span><span>Sonda</span></button>
+      <button class="type-btn" data-type="moon"><span class="t-ico">◐</span><span>Měsíček</span></button>
+      <button class="type-btn" data-type="planet"><span class="t-ico">◉</span><span>Planeta</span></button>
+      <button class="type-btn" data-type="star"><span class="t-ico">✦</span><span>Hvězda</span></button>
     </div>
     <label class="field stack">
-      <span>Mass <span id="mass-val" class="mono">—</span></span>
+      <span>Hmotnost <span id="mass-val" class="mono">—</span></span>
       <input id="mass-slider" type="range" min="0" max="1" step="0.001" value="0.5" />
     </label>
     <label class="field stack">
-      <span>Drag sensitivity <span id="drag-val" class="mono">100 m/s/px</span></span>
+      <span>Citlivost tažení <span id="drag-val" class="mono">100 m/s/px</span></span>
       <input id="drag-slider" type="range" min="-1" max="3" step="0.01" value="2" />
     </label>
     <div class="row-buttons">
-      <button class="btn ghost" id="cancel-add-btn">Cancel</button>
+      <button class="btn ghost" id="cancel-add-btn">Zrušit</button>
     </div>
     <div id="placement-hint" class="placement-hint hidden"></div>
   </section>
 
   <section class="panel-section">
-    <h3>Display</h3>
-    <label class="check"><input type="checkbox" id="opt-trails" checked /> <span>Particle trails</span></label>
-    <label class="check"><input type="checkbox" id="opt-orbits" checked /> <span>Orbit paths</span></label>
-    <label class="check"><input type="checkbox" id="opt-labels" checked /> <span>Body labels</span></label>
-    <label class="check"><input type="checkbox" id="opt-grid" /> <span>Distance grid</span></label>
-    <label class="check"><input type="checkbox" id="opt-vectors" /> <span>Velocity vectors</span></label>
-    <label class="check"><input type="checkbox" id="opt-nebula" checked /> <span>Nebula &amp; glow</span></label>
+    <h3>Zobrazení</h3>
+    <label class="check"><input type="checkbox" id="opt-trails" checked /> <span>Stopy</span></label>
+    <label class="check"><input type="checkbox" id="opt-orbits" checked /> <span>Dráhy</span></label>
+    <label class="check"><input type="checkbox" id="opt-labels" checked /> <span>Popisky</span></label>
+    <label class="check"><input type="checkbox" id="opt-grid" /> <span>Mřížka vzdáleností</span></label>
+    <label class="check"><input type="checkbox" id="opt-vectors" /> <span>Vektory rychlosti</span></label>
+    <label class="check"><input type="checkbox" id="opt-nebula" checked /> <span>Mlhovina a záře</span></label>
   </section>
 
   <section class="panel-section">
-    <h3>Bodies <span class="count-pill" id="body-count">0</span></h3>
+    <h3>Tělesa <span class="count-pill" id="body-count">0</span></h3>
     <div id="body-list" class="body-list"></div>
   </section>
 </aside>
 
 <!-- BOTTOM TIP BAR -->
 <footer class="tip-bar">
-  <span id="tip-text">Tip: Scroll to zoom · Drag empty space to pan · Click any body to see its orbit data.</span>
+  <span id="tip-text">Tip: Kolečkem zoomuj · Tažením prázdného prostoru posouvej · Klikni na těleso a uvidíš jeho dráhu.</span>
   <span class="kbd-hints">
-    <kbd>Space</kbd> pause &nbsp;
-    <kbd>,</kbd>/<kbd>.</kbd> warp &nbsp;
-    <kbd>F</kbd> follow &nbsp;
+    <kbd>Mezerník</kbd> pauza &nbsp;
+    <kbd>,</kbd>/<kbd>.</kbd> rychlost &nbsp;
+    <kbd>F</kbd> sledovat &nbsp;
     <kbd>R</kbd> reset &nbsp;
-    <kbd>Esc</kbd> cancel
+    <kbd>Esc</kbd> zrušit
   </span>
 </footer>
 
@@ -163,25 +163,25 @@
 <div id="help-modal" class="modal hidden">
   <div class="modal-card">
     <button class="modal-close" id="help-close">×</button>
-    <h2>Welcome, Flight Director.</h2>
-    <p>OrbitKit is a real-physics gravity playground. All masses, distances and speeds use real-world units — what you see is what would actually happen in space.</p>
-    <h3>Camera</h3>
+    <h2>Vítej, řediteli letu.</h2>
+    <p>OrbitKit je gravitační hřiště s opravdovou fyzikou. Všechny hmotnosti, vzdálenosti i rychlosti jsou ve skutečných jednotkách — to, co vidíš, by se opravdu stalo i ve vesmíru.</p>
+    <h3>Kamera</h3>
     <ul>
-      <li><b>Drag</b> empty space to pan.</li>
-      <li><b>Scroll</b> to zoom — from a 100-meter spacecraft to a 10-billion-km solar system.</li>
-      <li><b>Click</b> a body to select it. <b>F</b> to follow.</li>
+      <li><b>Tažením</b> prázdného prostoru posouváš pohled.</li>
+      <li><b>Kolečkem</b> myši zoomuješ — od stometrové sondy až po sluneční soustavu o 10 miliardách kilometrů.</li>
+      <li><b>Kliknutím</b> vybereš těleso. <b>F</b> ho začneš sledovat.</li>
     </ul>
-    <h3>Time Warp</h3>
-    <p>Use the warp buttons to fast-forward — 1 second of your time can equal a year in space. The simulation auto-substeps so nothing tunnels through the Sun.</p>
-    <h3>Launching things</h3>
-    <p>Pick a body type on the right (asteroid, spacecraft, comet…), then <b>click and drag</b> in space. Direction = velocity, length = speed. The dashed orange line shows the predicted trajectory <i>before</i> you let go.</p>
-    <h3>Tips for the curious</h3>
+    <h3>Zrychlení času</h3>
+    <p>Tlačítky pro zrychlení času můžeš čas posouvat dopředu — 1 sekunda tvého času může být celý rok ve vesmíru. Simulace si automaticky rozdělí krok na podkroky, aby nic neproletělo skrz Slunce.</p>
+    <h3>Vystřelování těles</h3>
+    <p>Vyber vpravo typ tělesa (asteroid, sonda, kometa…), pak <b>klikni a táhni</b> v prostoru. Směr = směr rychlosti, délka = velikost rychlosti. Oranžová tečkovaná čára ukazuje předpověď trajektorie ještě <i>než</i> pustíš tlačítko.</p>
+    <h3>Tipy pro zvídavé</h3>
     <ul>
-      <li>The dashed prediction is run by simulating the future at high speed — it shows you exactly where your craft will go.</li>
-      <li>Slingshot a comet behind Jupiter to see how spacecraft really do gravity assists.</li>
-      <li>Try giving Earth no velocity at all and watch what happens.</li>
+      <li>Tečkovaná předpověď se počítá rychlou simulací budoucnosti — ukáže přesně, kam tvá sonda poletí.</li>
+      <li>Vystřel kometu kolem Jupiteru a uvidíš, jak skutečné kosmické sondy používají gravitační prak.</li>
+      <li>Zkus dát Zemi nulovou rychlost a sleduj, co se stane.</li>
     </ul>
-    <button class="btn primary" id="help-go">Got it</button>
+    <button class="btn primary" id="help-go">Rozumím</button>
   </div>
 </div>
 
